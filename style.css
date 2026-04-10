@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    position: relative;
+    overflow-x: hidden;
+    background: repeating-linear-gradient(
+        white,
+        white 28px,
+        rgba(0,0,255,0.25) 29px
+    );
+}
+body::before {
+    position: absolute;
+    content: "";
+    left: 60px;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: red;
+}
+body::after {
+    position: absolute;
+    content: "";
+    top: 60px;
+    height: 2px;
+    width: 100%;
+    background: red;
+}
+
+h1 {
+    color: red;
+    font-size: 2.2rem;
+}
+
+
+.board-container {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    padding: 20px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    transform: translateY(-100%);
+    opacity: 0;
+    animation: coming 0.8s ease forwards;  /* forwards - after animation stay in the final state */
+}
+.board {
+    width: 240px;
+    display: flex;
+    flex-wrap: wrap;
+}
+.cell {
+    height: 80px;
+    width: 80px;
+    border: none;
+    background: none;
+    font-size: 2rem;
+}
+.cell:nth-child(2),
+.cell:nth-child(5),
+.cell:nth-child(8) {
+    border-inline: 2px solid black;
+}
+.cell:nth-child(4),
+.cell:nth-child(5),
+.cell:nth-child(6) {
+    border-block: 2px solid black;
+}
+
+.win-container {
+    height: 100vh;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-100%);
+    opacity: 0;
+    animation: coming 1s ease forwards;
+}
+@keyframes coming {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.hidden {
+    display: none;
+}
+#win-msg {
+    font-size: 3rem;
+    font-weight: 500;
+}
+.btn {
+    padding: 10px 20px;
+    text-align: center;
+    border-radius: 8px;
+    font-size: 1rem;
+    border: none;
+    background-color: #f9d976;
+    color: #333;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.4s ease;
+}
+.btn:hover {
+    background-color: #fbc531;
+}
+.o {
+    color: red;
+}
+.x {
+    color: blue;
+}
+.o-border {
+    border: 5px solid red;
+}
+.x-border {
+    border: 5px solid blue;
+}
+
+@media screen and (max-width: 768px) {
+    #win-msg {
+        font-size: 2rem;
+        padding-left: 60px;
+        text-align: center;
+    }
+    .board-container {
+        padding-left: 60px;
+    }
+}
+
+@media screen and (max-width: 425px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .board {
+        width: 180px;
+    }
+    .cell {
+        height: 60px;
+        width: 60px;
+        font-size: 1.5rem;
+    }
+    #win-msg {
+        font-size: 1.8rem;
+
+    }
+}
